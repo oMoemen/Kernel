@@ -1,0 +1,23 @@
+messages:
+  # Prefix &6&lKernel &8&l» used in most plugin messages
+  prefix: "&6&lKernel &8&l» "
+
+  # Alert messages prefix
+  alertMessage: "&c&lAlert &8&l» "
+
+  # Message shown when a player tries to execute a command without permission
+  permissionMessage: "&6&lKernel &8&l» &cYou do not have permission to execute this command!"
+
+  # Message shows when reloading the plugin
+  reloadMessage: "&6Kernel has been reloaded successfully!"
+
+modules:
+  chat-filter: true
+  mute-chat: true
+  clear-chat: true
+  broadcast: true
+  chat-cooldown: true
+  clear-lag: true
+  fly: true
+
+  # WARNING: You have to restart the server if you want to disable/enable modules | THIS WILL BE FIXED IN THE FUTURE

@@ -1,0 +1,108 @@
+name: Kernel
+version: '0.1'
+main: Kernel.Main.MainPlugin
+api-version: '1.21'
+authors: [ oMoemen ]
+description: The all-in-one server plugin
+commands:
+
+  kernel:
+    usage: /kernel reload
+    description: Main commands for general plugin usage
+    permission: kernel.use
+    permission-message: You don't have permission to use this command!
+
+  clearlag:
+    usage: /clearlag
+    description: removes all dropped items
+    permission: kernel.clearlag.use
+    permission-message: You don't have permission to use clearlag commands
+
+  chatfilter:
+    usage: /chatfilter <add | remove | list>
+    description: Manage the server's chat filter. Add or remove blocked words, or list all filtered words.
+    permission: kernel.chat.chatfilter.admin
+    permission-message: You don't have permission to manage the chat filter.
+
+  mutechat:
+    usage: /mutechat
+    description: Toggle muting of the global chat. Prevents players from sending messages while active.
+    aliases: [mc]
+    permission: kernel.chat.mutechat.admin
+    permission-message: You don't have permission to mute/unmute the chat.
+
+  clearchat:
+    usage: /clearchat
+    description: Clear the server chat for all players instantly.
+    aliases: [cc]
+    permission: kernel.chat.clearchat
+    permission-message: You don't have permission to clear the chat.
+
+  broadcast:
+    usage: /broadcast [message]
+    description: Broadcasts a message to the entire server.
+    aliases: [bc]
+    permission: kernel.chat.broadcast
+    permission-message: You don't have permission to broadcast messages.
+
+  fly:
+    usage: /fly
+    aliases: [flight]
+    description: Toggles flight
+    permission: kernel.fly.use
+    permission-message: You don't have permission to use flight
+
+permissions:
+
+  kernel.fly.use:
+    description: ALlows use to toggle flight using /fly
+    default: op
+
+  kernel.clearlag.use:
+    description: Allows use for /clearlag
+    default: op
+
+  # Sub-permission: reload plugin config
+  kernel.reload:
+    description: Allows reloading the Kernel config files
+    default: op
+
+  # Sub-permission: mute/unmute chat
+  kernel.chat.mutechat.admin:
+    description: Allows muting or unmuting the server chat
+    default: op
+
+  # Sub-permission: manage chat filter words
+  kernel.chat.chatfilter.admin:
+    description: Allows adding, removing, and listing chat filter words
+    default: op
+
+  # Sub-permission: clear chat
+  kernel.chat.clearchat:
+    description: Allows clearing all chat for all players
+    default: op
+
+  # Sub-permission: mute chat bypass
+  kernel.chat.mutechat.bypass:
+    description: Allows bypassing the mute chat
+    default: op
+
+  # Sub-permission: chat filter bypass
+  kernel.chat.chatfilter.bypass:
+    description: Allows bypassing the chat filter
+    default: op
+
+  # Sub-permission: chat cooldown bypass
+  kernel.chat.chatcooldown.bypass:
+    description: Allows bypassing the chat cooldown
+    default: op
+
+  # Sub-permission: chat filter notify
+  kernel.chat.chatfilter.notify:
+    description: Notifies the player when someone says a blacklisted word from the chatfilter
+    default: op
+
+  # Sub-permission: broadcast
+  kernel.chat.broadcast:
+    description: Allows the use of /broadcast command
+    default: op

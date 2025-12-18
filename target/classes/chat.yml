@@ -1,0 +1,49 @@
+# =========================
+# ChatManager Configuration
+# =========================
+
+# Chat cooldown in seconds
+# Players must wait this many seconds between messages to prevent spam.
+chat-cooldown: 1.5
+
+  # =========================
+  # Customizable Messages
+  # =========================
+  # All messages support color codes using & symbols.
+  # Example: &6 = gold, &c = red, &e = yellow, &f = white, &8 = dark gray, &7 = gray
+
+messages:
+
+  # Prefix used in /broadcast
+  broadcastPrefix: "&6&lBroadcast &8&l» &f"
+
+  # Help message for /broadcast command
+  helpBroadcastMessage: "&6&lKernel &8&l» &cPlease enter correct arguments! &d/broadcast <message>"
+
+  # Help message for /chatmanager command
+  helpChatManagerMessage: "&6&lKernel &8&l» &cPlease enter correct arguments! &d/chatmanager &ereload&f&l|&ehelp"
+
+  # Help message for /chatfilter command
+  helpChatFilterMessage: "&6&lKernel &8&l» &cPlease enter correct arguments! &d/chatfilter &eadd&f&l|&eremove&f&l|&elist &d<word>"
+
+  # Full help message showing all commands
+  # Use multi-line formatting (|) for readability
+  helpMessage: |
+    &6=== Kernel Chat Commands ===
+    &e/chatmanager reload &f- Reload the plugin config
+    &e/chatfilter add <word> &f- Add a word to the chat filter
+    &e/chatfilter remove <word> &f- Remove a word from the chat filter
+    &e/chatfilter list &f- List all filtered words
+    &e/mutechat &f- Toggle muting the global chat
+    &e/clearchat &f- Clear the server chat
+    &e/clearlag &f- Removes all dropped items
+    &e/fly &f- toggles flight
+    &e/kernel reload &f- Reloads the plugin's config.yml files
+
+# =========================
+# Notes for Users
+# =========================
+# - All messages can be edited freely. Just use & for colors.
+# - chat-cooldown controls anti-spam timing; increase for stricter control.
+# - Future updates may add more customizable settings here.
+# - Many many more features/updates coming very soon I promise.

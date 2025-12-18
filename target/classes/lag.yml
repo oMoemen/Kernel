@@ -1,0 +1,9 @@
+clearlag:
+  # Time between each automatic clearlag
+  # Supports seconds ex: 60 = 1 minute, 300 = 5 minutes, 600 = 10 minutes, etc
+  intervalSeconds: 300 # 3 Minutes
+
+messages:
+
+  # Prefix used in /clearlag command
+  clearlagPrefix: "&6&lClear Lag &8&l» "

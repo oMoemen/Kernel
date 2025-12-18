@@ -1,0 +1,16 @@
+Kernel\Modules\Essential\Fly\FlyModule.class
+Kernel\Modules\Chat\Modules\ChatCooldownModule.class
+Kernel\Modules\Lag\ClearLag\ClearLagModule.class
+Kernel\Main\Modules\ModuleManager.class
+Kernel\Modules\Lag\ClearLag\Commands\ClearLagCommand.class
+Kernel\Modules\Chat\Modules\MuteChatModule.class
+Kernel\Modules\Chat\Utilities\ChatConfig.class
+Kernel\Modules\Chat\Modules\ClearChatModule.class
+Kernel\Modules\Lag\ClearLag\ClearLagModule$1.class
+Kernel\Core\Utilities\ConfigManager.class
+Kernel\Modules\Essential\Fly\FlyCommand.class
+Kernel\Main\Commands\KernelCommand.class
+Kernel\Modules\Chat\Utilities\LagConfig.class
+Kernel\Core\Utilities\Module.class
+Kernel\Modules\Chat\Modules\BroadcastModule.class
+Kernel\Modules\Chat\Modules\ChatFilterModule.class
