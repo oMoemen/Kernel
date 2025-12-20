@@ -7,8 +7,12 @@ import Kernel.Main.Modules.ModuleManager;
 import Kernel.Modules.Chat.Modules.*;
 import Kernel.Modules.Chat.Utilities.ChatConfig;
 import Kernel.Modules.Chat.Utilities.LagConfig;
+import Kernel.Modules.Essential.EnderChest.EnderChestModule;
 import Kernel.Modules.Essential.Fly.FlyModule;
+import Kernel.Modules.Essential.Heal.HealModule;
 import Kernel.Modules.Lag.ClearLag.ClearLagModule;
+import Kernel.Modules.Moderation.Staff.StaffChat.StaffChatModule;
+import Kernel.Modules.Moderation.Utilities.ModerationConfig;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class MainPlugin extends JavaPlugin {
@@ -17,6 +21,7 @@ public final class MainPlugin extends JavaPlugin {
     private LagConfig lagConfig;
     private ConfigManager configManager;
     private ChatConfig chatConfig;
+    private ModerationConfig moderationConfig;
 
     @Override
     public void onEnable() {
@@ -28,10 +33,12 @@ public final class MainPlugin extends JavaPlugin {
 
         this.chatConfig = new ChatConfig(this);
         this.lagConfig = new LagConfig(this);
+        this.moderationConfig = new ModerationConfig(this);
 
         Messages.loadKernel(this);
         Messages.loadChat(new ChatConfig(this));
         Messages.loadLag(new LagConfig(this));
+        Messages.loadModeration(new ModerationConfig(this));
 
         moduleManager = new ModuleManager();
 
@@ -79,6 +86,18 @@ public final class MainPlugin extends JavaPlugin {
 
         if (getConfig().getBoolean("modules.fly")) {
             moduleManager.register(new FlyModule(this));
+        }
+
+        if (getConfig().getBoolean("modules.heal")) {
+            moduleManager.register(new HealModule(this));
+        }
+
+        if (getConfig().getBoolean("modules.enderchest")) {
+            moduleManager.register(new EnderChestModule(this));
+        }
+
+        if (getConfig().getBoolean("modules.staffchat")) {
+            moduleManager.register(new StaffChatModule(this));
         }
     }
 }

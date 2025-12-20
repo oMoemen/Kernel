@@ -20,13 +20,12 @@ public class FlyModule implements Module {
     @Override
     public void enable() {
         plugin.getCommand("fly").setExecutor(new FlyCommand());
-        plugin.getLogger().info("Fly module enabled");
+        plugin.getCommand("flyspeed").setExecutor(new FlySpeedCommand());
         enabled = true;
     }
 
     @Override
     public void disable() {
-        plugin.getLogger().info("Fly module disabled");
         enabled = false;
     }
 

@@ -3,6 +3,7 @@ package Kernel.Core.Utilities;
 import Kernel.Modules.Chat.Utilities.ChatConfig;
 import Kernel.Main.MainPlugin;
 import Kernel.Modules.Chat.Utilities.LagConfig;
+import Kernel.Modules.Moderation.Utilities.ModerationConfig;
 import org.bukkit.ChatColor;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -35,6 +36,12 @@ public class Messages {
     public static String clearlagPrefix;
 
     /* =========================
+       Moderation messages
+       ========================= */
+
+    public static String staffChatPrefix;
+
+    /* =========================
        Loaders
        ========================= */
 
@@ -58,9 +65,14 @@ public class Messages {
         helpMessage = color(chatConfig.get().getString("messages.helpMessage"));
     }
 
-    // Load messageges from lag.yml
+    // Load messages from lag.yml
     public static void loadLag(LagConfig lagConfig) {
         clearlagPrefix = color(lagConfig.get().getString("messages.clearlagPrefix"));
+    }
+
+    // Load messages from moderation.yml
+    public static void loadModeration(ModerationConfig moderationConfig) {
+        staffChatPrefix = color(moderationConfig.get().getString("messages.staffChatPrefix"));
     }
 
     /* =========================
@@ -79,6 +91,10 @@ public class Messages {
 
         LagConfig lagConfig = new LagConfig(plugin);
         lagConfig.reload();
+
+        ModerationConfig moderationConfig = new ModerationConfig(plugin);
+        moderationConfig.reload();
+
 
         loadKernel(plugin);
         loadChat(chatConfig);

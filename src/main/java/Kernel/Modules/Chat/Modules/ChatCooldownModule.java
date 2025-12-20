@@ -30,14 +30,12 @@ public class ChatCooldownModule implements Module {
     public void enable() {
 
         Bukkit.getPluginManager().registerEvents(chatCooldownListener, plugin);
-        plugin.getLogger().info("Chat Cooldown module enabled");
         enabled = true;
     }
 
     @Override
     public void disable() {
 
-        plugin.getLogger().info("Chat Cooldown module disabled");
         enabled = false;
     }
 

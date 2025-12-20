@@ -37,7 +37,8 @@ messages:
     &e/mutechat &f- Toggle muting the global chat
     &e/clearchat &f- Clear the server chat
     &e/clearlag &f- Removes all dropped items
-    &e/fly &f- toggles flight
+    &e/fly &f- Toggles flight
+    &e/Heal <player> &f-Heals you or the specified player
     &e/kernel reload &f- Reloads the plugin's config.yml files
 
 # =========================

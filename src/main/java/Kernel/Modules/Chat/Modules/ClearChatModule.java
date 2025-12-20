@@ -29,13 +29,11 @@ public class ClearChatModule implements Module {
         }
 
         command.setExecutor(new ClearChatCommand());
-        plugin.getLogger().info("Clear Chat module enabled");
         enabled = true;
     }
 
     @Override
     public void disable() {
-        plugin.getLogger().info("Clear Chat module disabled");
         enabled = false;
     }
 

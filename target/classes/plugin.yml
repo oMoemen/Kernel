@@ -1,108 +1,178 @@
+# ===================================
+# Kernel - plugin.yml
+# ===================================
+# Main plugin definition file
+# Registers metadata, commands, and permissions
+# ===================================
+
 name: Kernel
-version: '0.1'
+version: '0.2.1'
 main: Kernel.Main.MainPlugin
 api-version: '1.21'
 authors: [ oMoemen ]
 description: The all-in-one server plugin
+
+# ===================================
+# Commands
+# ===================================
 commands:
 
   kernel:
     usage: /kernel reload
-    description: Main commands for general plugin usage
+    description: Core Kernel command for plugin management
     permission: kernel.use
     permission-message: You don't have permission to use this command!
 
+  heal:
+    usage: /heal [<player>]
+    description: Heal yourself or another player
+    permission: kernel.heal.use
+    permission-message: You don't have permission to heal.
+
   clearlag:
     usage: /clearlag
-    description: removes all dropped items
+    description: Removes dropped items to reduce server lag
     permission: kernel.clearlag.use
     permission-message: You don't have permission to use clearlag commands
 
   chatfilter:
     usage: /chatfilter <add | remove | list>
-    description: Manage the server's chat filter. Add or remove blocked words, or list all filtered words.
+    description: Manage blocked words in the chat filter
     permission: kernel.chat.chatfilter.admin
     permission-message: You don't have permission to manage the chat filter.
 
   mutechat:
     usage: /mutechat
-    description: Toggle muting of the global chat. Prevents players from sending messages while active.
-    aliases: [mc]
+    description: Toggle global chat on or off
+    aliases: [ mc ]
     permission: kernel.chat.mutechat.admin
     permission-message: You don't have permission to mute/unmute the chat.
 
   clearchat:
     usage: /clearchat
-    description: Clear the server chat for all players instantly.
-    aliases: [cc]
+    description: Clears the chat for all online players
+    aliases: [ cc ]
     permission: kernel.chat.clearchat
     permission-message: You don't have permission to clear the chat.
 
   broadcast:
     usage: /broadcast [message]
-    description: Broadcasts a message to the entire server.
-    aliases: [bc]
+    description: Broadcast a message to all players
+    aliases: [ bc ]
     permission: kernel.chat.broadcast
     permission-message: You don't have permission to broadcast messages.
 
   fly:
     usage: /fly
-    aliases: [flight]
-    description: Toggles flight
+    description: Toggle flight mode
+    aliases: [ flight ]
     permission: kernel.fly.use
     permission-message: You don't have permission to use flight
 
+  flyspeed:
+    usage: /flyspeed <number>
+    description: Change your flight speed
+    aliases: [ speed ]
+    permission: kernel.fly.flyspeed
+    permission-message: You don't have permission to use fly speed
+
+  enderchest:
+    usage: /enderchest [<player>]
+    description: Open your ender chest or another player's ender chest
+    aliases: [ ec, echest ]
+    permission: kernel.enderchest.use
+    permission-message: You don't have permission to use enderchest
+
+  anvil:
+    usage: /anvil
+    description: Open an anvil anywhere you are
+    permission: kernel.anvil.use
+    permission-message: You dont have permission to use anvil
+
+  staffchat:
+    usage: /staffchat
+    description: Toggle staff chat
+    aliases: [ sc ]
+    permission: kernel.staff.staffchat
+    permission-message: You don't have permission to use staff chat
+
+
+# ===================================
+# Permissions
+# ===================================
 permissions:
 
+  # Flight
   kernel.fly.use:
-    description: ALlows use to toggle flight using /fly
+    description: Allows toggling flight mode
     default: op
 
+  kernel.fly.flyspeed:
+    description: Allows changing flight speed
+    default: op
+
+  # Enderchest
+  kernel.enderchest.use:
+    description: Allows opening your own ender chest
+    default: op
+
+  kernel.enderchest.admin:
+    description: Allows opening other players' ender chests
+    default: op
+
+  # Anvil
+  kernel.anvil.use:
+    description: Allows opening Anvils using /anvil
+    default: op
+
+  # Lag & Healing
   kernel.clearlag.use:
-    description: Allows use for /clearlag
+    description: Allows use of /clearlag
     default: op
 
-  # Sub-permission: reload plugin config
+  hernel.heal.use:
+    description: Allows healing yourself or other players
+    default: op
+
+  # Kernel core
   kernel.reload:
-    description: Allows reloading the Kernel config files
+    description: Allows reloading Kernel configuration files
     default: op
 
-  # Sub-permission: mute/unmute chat
+  # Chat moderation
   kernel.chat.mutechat.admin:
-    description: Allows muting or unmuting the server chat
+    description: Allows muting and unmuting global chat
     default: op
 
-  # Sub-permission: manage chat filter words
-  kernel.chat.chatfilter.admin:
-    description: Allows adding, removing, and listing chat filter words
-    default: op
-
-  # Sub-permission: clear chat
-  kernel.chat.clearchat:
-    description: Allows clearing all chat for all players
-    default: op
-
-  # Sub-permission: mute chat bypass
   kernel.chat.mutechat.bypass:
-    description: Allows bypassing the mute chat
+    description: Allows chatting while chat is muted
     default: op
 
-  # Sub-permission: chat filter bypass
+  kernel.chat.chatfilter.admin:
+    description: Allows managing chat filter words
+    default: op
+
   kernel.chat.chatfilter.bypass:
     description: Allows bypassing the chat filter
     default: op
 
-  # Sub-permission: chat cooldown bypass
-  kernel.chat.chatcooldown.bypass:
-    description: Allows bypassing the chat cooldown
-    default: op
-
-  # Sub-permission: chat filter notify
   kernel.chat.chatfilter.notify:
-    description: Notifies the player when someone says a blacklisted word from the chatfilter
+    description: Notifies when filtered words are used
     default: op
 
-  # Sub-permission: broadcast
+  kernel.chat.chatcooldown.bypass:
+    description: Allows bypassing chat cooldown
+    default: op
+
+  kernel.chat.clearchat:
+    description: Allows clearing the chat
+    default: op
+
   kernel.chat.broadcast:
-    description: Allows the use of /broadcast command
+    description: Allows broadcasting messages
+    default: op
+
+  # Moderation & Staff
+  kernel.staff.staffchat:
+    description: Allows use of staff chat
     default: op

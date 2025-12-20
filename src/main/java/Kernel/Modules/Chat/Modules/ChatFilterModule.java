@@ -32,14 +32,11 @@ public class ChatFilterModule implements Module {
 
         command.setExecutor(new ChatFilterCommand(storage));
         enabled = true;
-        plugin.getLogger().info("Chat Filter module enabled");
     }
 
     @Override
     public void disable() {
         enabled = false;
-        plugin.getLogger().info("Chat Filter module disabled");
-
     }
 
     @Override

@@ -1,0 +1,34 @@
+package Kernel.Modules.Essential.Anvil;
+
+import Kernel.Core.Utilities.Messages;
+import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryType;
+
+public class AnvilCommand implements CommandExecutor {
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String [] args) {
+
+        if (!(sender instanceof Player)) {
+            sender.sendMessage("Only players can execute this command");
+            return true;
+        }
+
+        Player player = (Player) sender;
+
+        if (!player.hasPermission("kernel.anvil.use")) {
+            player.sendMessage(Messages.permissionMessage);
+            return true;
+        }
+
+        player.sendMessage(Messages.prefix + ChatColor.LIGHT_PURPLE + "Opening anvil..");
+        player.openInventory(
+                Bukkit.createInventory(player, InventoryType.ANVIL)
+        );
+        return true;
+    }
+}

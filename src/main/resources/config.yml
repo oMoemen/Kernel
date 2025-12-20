@@ -1,23 +1,56 @@
+# ===================================
+# Kernel - config.yml
+# ===================================
+# Global configuration file for Kernel
+# Controls messages and module toggles
+# ===================================
+
+# ===================================
+# Messages
+# ===================================
 messages:
-  # Prefix &6&lKernel &8&l» used in most plugin messages
+
+  # Main plugin prefix
+  # Used in most Kernel messages
   prefix: "&6&lKernel &8&l» "
 
-  # Alert messages prefix
+  # Alert prefix
+  # Used for warnings or important notices
   alertMessage: "&c&lAlert &8&l» "
 
-  # Message shown when a player tries to execute a command without permission
+  # Shown when a player lacks permission
   permissionMessage: "&6&lKernel &8&l» &cYou do not have permission to execute this command!"
 
-  # Message shows when reloading the plugin
+  # Shown after successfully reloading the plugin
   reloadMessage: "&6Kernel has been reloaded successfully!"
 
+# ===================================
+# Modules
+# ===================================
+# Enable or disable individual plugin modules
+# NOTE:
+# - Currently requires a server restart to apply changes
+# - Hot-reloading will be supported in a future update
+# ===================================
 modules:
+
+  # Chat-related modules
   chat-filter: true
   mute-chat: true
   clear-chat: true
-  broadcast: true
   chat-cooldown: true
+  broadcast: true
+
+  # Gameplay & utility modules
   clear-lag: true
   fly: true
+  heal: true
+  enderchest: true
+  anvil:
 
-  # WARNING: You have to restart the server if you want to disable/enable modules | THIS WILL BE FIXED IN THE FUTURE
+  # Moderation & Staff
+  staffchat: true
+
+  # WARNING:
+  # You must restart the server after enabling or disabling modules.
+  # This limitation will be removed in a future version.

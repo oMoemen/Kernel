@@ -35,13 +35,11 @@ public class MuteChatModule implements Module {
 
         command.setExecutor(new MuteChatCommand());
         Bukkit.getPluginManager().registerEvents(muteChatListener, plugin);
-        plugin.getLogger().info("Mute Chat module enabled");
         enabled = true;
     }
 
     @Override
     public void disable() {
-        plugin.getLogger().info("Mute Chat module disabled");
         enabled = false;
     }
 

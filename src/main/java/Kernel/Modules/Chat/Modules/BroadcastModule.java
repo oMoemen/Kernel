@@ -29,13 +29,11 @@ public class BroadcastModule implements Module {
         }
 
         command.setExecutor(new BroadcastCommand());
-        plugin.getLogger().info("Broadcast module enabled");
         enabled = true;
     }
 
     @Override
     public void disable() {
-        plugin.getLogger().info("Broadcast module disabled");
         enabled = false;
     }
 
