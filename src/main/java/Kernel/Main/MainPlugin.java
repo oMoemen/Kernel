@@ -7,10 +7,15 @@ import Kernel.Main.Modules.ModuleManager;
 import Kernel.Modules.Chat.Modules.*;
 import Kernel.Modules.Chat.Utilities.ChatConfig;
 import Kernel.Modules.Chat.Utilities.LagConfig;
+import Kernel.Modules.Essential.Anvil.AnvilCommand;
+import Kernel.Modules.Essential.Anvil.AnvilModule;
+import Kernel.Modules.Essential.CraftingTable.CraftingTableModule;
 import Kernel.Modules.Essential.EnderChest.EnderChestModule;
+import Kernel.Modules.Essential.Fix.FixModule;
 import Kernel.Modules.Essential.Fly.FlyModule;
 import Kernel.Modules.Essential.Heal.HealModule;
 import Kernel.Modules.Lag.ClearLag.ClearLagModule;
+import Kernel.Modules.Lag.SmartClearLag.SmartClearLagModule;
 import Kernel.Modules.Moderation.Staff.StaffChat.StaffChatModule;
 import Kernel.Modules.Moderation.Utilities.ModerationConfig;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -98,6 +103,22 @@ public final class MainPlugin extends JavaPlugin {
 
         if (getConfig().getBoolean("modules.staffchat")) {
             moduleManager.register(new StaffChatModule(this));
+        }
+
+        if (getConfig().getBoolean("modules.crafting-table")) {
+            moduleManager.register(new CraftingTableModule(this));
+        }
+
+        if (getConfig().getBoolean("modules.anvil")) {
+            moduleManager.register(new AnvilModule(this));
+        }
+
+        if (getConfig().getBoolean("modules.smart-clearlag")) {
+            moduleManager.register(new SmartClearLagModule(this, lagConfig));
+        }
+
+        if (getConfig().getBoolean("modules.fix")) {
+            moduleManager.register(new FixModule(this));
         }
     }
 }

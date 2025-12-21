@@ -33,6 +33,8 @@ public class LagConfig {
     public int getLagCooldown() {
         return config.getInt("clearlag.intervalSeconds", 300);
     }
+    public int getLagCheckCooldown() { return config.getInt("SmartClearLag.intervalSeconds", 60); }
+    public int getEntityLimit() { return config.getInt("SmartClearLag.entityLimit", 100); }
 
     public void save() {
         try {

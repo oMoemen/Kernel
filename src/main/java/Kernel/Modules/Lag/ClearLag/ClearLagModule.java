@@ -2,9 +2,7 @@ package Kernel.Modules.Lag.ClearLag;
 
 import Kernel.Core.Utilities.Messages;
 import Kernel.Core.Utilities.Module;
-import Kernel.Modules.Chat.Commands.BroadcastCommand;
 import Kernel.Modules.Chat.Utilities.LagConfig;
-import Kernel.Modules.Lag.ClearLag.Commands.ClearLagCommand;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.World;

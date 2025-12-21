@@ -3,6 +3,19 @@ clearlag:
   # Supports seconds ex: 60 = 1 minute, 300 = 5 minutes, 600 = 10 minutes, etc
   intervalSeconds: 300 # 3 Minutes
 
+
+# Smart clearlag is just a more optimized/smarter way to manage dropped items on your server
+# Current features:
+# -> It checks how many dropped items, if dropped items exceed the limit that is specified, it performs clearlag.
+# This is to prevent chat getting spammed by clearlag message when it's not necessary.
+
+SmartClearLag:
+  # Time between each entity amount check
+  intervalSeconds: 10
+
+  # Entity limit for smart clear lag to perform clearlag when checking
+  entityLimit: 1
+
 messages:
 
   # Prefix used in /clearlag command

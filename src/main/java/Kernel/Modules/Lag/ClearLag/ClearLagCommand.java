@@ -1,7 +1,6 @@
-package Kernel.Modules.Lag.ClearLag.Commands;
+package Kernel.Modules.Lag.ClearLag;
 
 import Kernel.Core.Utilities.Messages;
-import Kernel.Modules.Lag.ClearLag.ClearLagModule;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;

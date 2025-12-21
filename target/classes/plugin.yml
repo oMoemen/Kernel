@@ -23,6 +23,19 @@ commands:
     permission: kernel.use
     permission-message: You don't have permission to use this command!
 
+  fix:
+    usage: /fix all/hand
+    description: fixes your items
+    permission: kernel.fix
+    permission-message: You don't have permission to use fix commands
+
+  craftingtable:
+    usage: /craftingtable
+    description: opens a crafting table inventory
+    aliases: [ cf, craft, workbench ]
+    permission: kernel.craftingtable.use
+    permission-message: You don't have permission to use this command!
+
   heal:
     usage: /heal [<player>]
     description: Heal yourself or another player
@@ -87,7 +100,7 @@ commands:
     usage: /anvil
     description: Open an anvil anywhere you are
     permission: kernel.anvil.use
-    permission-message: You dont have permission to use anvil
+    permission-message: You dont have permission to use this command
 
   staffchat:
     usage: /staffchat
@@ -120,9 +133,23 @@ permissions:
     description: Allows opening other players' ender chests
     default: op
 
+  # Fix
+  kernel.fix.hand:
+    description: Allows use of /fix hand
+    default: op
+
+  kernel.fix.all:
+    description: Allows use of /fix all
+    default: op
+
   # Anvil
   kernel.anvil.use:
     description: Allows opening Anvils using /anvil
+    default: op
+
+  # Crafting Table
+  kernel.craftingtable.use:
+    description: Allows opening Crafting tables using /Craftingtable
     default: op
 
   # Lag & Healing

@@ -43,10 +43,13 @@ modules:
 
   # Gameplay & utility modules
   clear-lag: true
+  smart-clearlag: true
   fly: true
   heal: true
   enderchest: true
-  anvil:
+  anvil: true
+  crafting-table: true
+  fix: true
 
   # Moderation & Staff
   staffchat: true

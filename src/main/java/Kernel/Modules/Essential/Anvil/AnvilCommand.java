@@ -20,12 +20,17 @@ public class AnvilCommand implements CommandExecutor {
 
         Player player = (Player) sender;
 
+        if (args.length != 0) {
+            player.sendMessage(Messages.prefix + ChatColor.RED + "Usage: " + ChatColor.LIGHT_PURPLE + "/anvil");
+            return true;
+        }
+
         if (!player.hasPermission("kernel.anvil.use")) {
             player.sendMessage(Messages.permissionMessage);
             return true;
         }
 
-        player.sendMessage(Messages.prefix + ChatColor.LIGHT_PURPLE + "Opening anvil..");
+        player.sendMessage(Messages.prefix + ChatColor.GRAY + "Opening anvil..");
         player.openInventory(
                 Bukkit.createInventory(player, InventoryType.ANVIL)
         );
