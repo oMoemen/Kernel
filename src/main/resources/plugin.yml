@@ -6,7 +6,7 @@
 # ===================================
 
 name: Kernel
-version: '0.2.1'
+version: '0.3'
 main: Kernel.Main.MainPlugin
 api-version: '1.21'
 authors: [ oMoemen ]
@@ -21,6 +21,19 @@ commands:
     usage: /kernel reload
     description: Core Kernel command for plugin management
     permission: kernel.use
+    permission-message: You don't have permission to use this command!
+
+  invsee:
+    usage: /invsee <player>
+    description: Open other player's inventories
+    aliases: [ inventorysee, viewinventory, inventoryview ]
+    permission: kernel.invsee
+    permission-message: You don't have permission to use Invsee
+
+  rename:
+    usage: /rename <name>
+    description: Rename your held item
+    permission: kernel.rename.use
     permission-message: You don't have permission to use this command!
 
   fix:
@@ -107,8 +120,27 @@ commands:
     description: Toggle staff chat
     aliases: [ sc ]
     permission: kernel.staff.staffchat
-    permission-message: You don't have permission to use staff chat
+    permission-message: You don't have permission to use staff
 
+  tpa:
+    usage: /tpa <player>
+    description: Teleport to other players
+    permission: kernel.tpa.use
+    permission-message: You don't have permission to tpa
+
+  tpaccept:
+    usage: /tpaccept
+    description: Accept a teleport request
+    aliases: [ tpyes ]
+    permission: kernel.tpa.accept
+    permission-message: You don't have permission to accept teleport requests
+
+  tpdeny:
+    usage: /tpdeny
+    description: Deny a teleport request
+    aliases: [ tpno ]
+    permission: kernel.tpa.deny
+    permission-message: You don't have permission to deny teleport requests
 
 # ===================================
 # Permissions
@@ -133,6 +165,15 @@ permissions:
     description: Allows opening other players' ender chests
     default: op
 
+  # Invsee
+  kernel.invsee:
+    description: allows you to view other people's inventories
+    default: op
+
+  kernel.invsee.admin:
+    description: allows to edit other peoples inventory
+    default: op
+
   # Fix
   kernel.fix.hand:
     description: Allows use of /fix hand
@@ -145,6 +186,19 @@ permissions:
   # Anvil
   kernel.anvil.use:
     description: Allows opening Anvils using /anvil
+    default: op
+
+  # TPA
+  kernel.tpa.others:
+    description: Allows use of /tpa <player>
+    default: op
+
+  kernel.tpa.accept:
+    description: Allows use of /tpaccept
+    default: op
+
+  kernel.tpa.deny:
+    description: Allows use of /tpdeny
     default: op
 
   # Crafting Table

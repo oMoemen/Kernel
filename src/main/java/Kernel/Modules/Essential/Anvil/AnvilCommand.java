@@ -30,7 +30,6 @@ public class AnvilCommand implements CommandExecutor {
             return true;
         }
 
-        player.sendMessage(Messages.prefix + ChatColor.GRAY + "Opening anvil..");
         player.openInventory(
                 Bukkit.createInventory(player, InventoryType.ANVIL)
         );

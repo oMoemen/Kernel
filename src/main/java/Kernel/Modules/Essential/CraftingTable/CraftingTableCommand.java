@@ -32,7 +32,6 @@ public class CraftingTableCommand implements CommandExecutor {
             return true;
         }
 
-        player.sendMessage(Messages.prefix + ChatColor.GRAY + "Opening crafting table..");
         player.openWorkbench(null, true);
         return true;
     }

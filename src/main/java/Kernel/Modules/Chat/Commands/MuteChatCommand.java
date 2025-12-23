@@ -13,7 +13,7 @@ public class MuteChatCommand implements CommandExecutor {
     public static boolean chatMuted = false;
 
     public void toggleMuteChat(Player player) {
-        Bukkit.broadcastMessage(Messages.prefix + ChatColor.RED + "Chat has been " + (chatMuted ? "unmuted" : "muted") + " by " + ChatColor.AQUA + player.getName());
+        Bukkit.broadcastMessage(ChatColor.RED + " Chat has been " + (chatMuted ? "unmuted" : "muted") + " by " + ChatColor.AQUA + player.getName());
         chatMuted = !chatMuted;
     }
 
@@ -21,7 +21,7 @@ public class MuteChatCommand implements CommandExecutor {
     public boolean onCommand(CommandSender player, Command command, String label, String [] args) {
 
         if (!(player instanceof Player)) {
-            Bukkit.broadcastMessage(Messages.prefix + ChatColor.RED + "Chat has been " + (chatMuted ? "unmuted" : "muted") + " by " + ChatColor.AQUA + "Console");
+            Bukkit.broadcastMessage(ChatColor.RED + " Chat has been " + (chatMuted ? "unmuted" : "muted") + " by " + ChatColor.AQUA + "Console");
             chatMuted = !chatMuted;
             return true;
         }

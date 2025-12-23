@@ -59,13 +59,11 @@ public class ClearLagModule implements Module {
         }.runTaskTimer(plugin, 0L, 20L);
         PluginCommand command = plugin.getCommand("clearlag");
         command.setExecutor(new ClearLagCommand());
-        plugin.getLogger().info("Clear Lag module enabled");
         enabled = true;
     }
 
     @Override
     public void disable() {
-        plugin.getLogger().info("Clear Lag module enabled");
         enabled = false;
     }
 

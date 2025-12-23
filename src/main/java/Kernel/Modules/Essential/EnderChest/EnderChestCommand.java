@@ -26,7 +26,6 @@ public class EnderChestCommand implements CommandExecutor {
                 return true;
             }
 
-            player.sendMessage(Messages.prefix + ChatColor.LIGHT_PURPLE + "Opening your ender chest..");
             player.openInventory(player.getEnderChest());
             return true;
         }
@@ -44,11 +43,6 @@ public class EnderChestCommand implements CommandExecutor {
         }
 
         player.openInventory(target.getEnderChest());
-        player.sendMessage(Messages.prefix
-                + ChatColor.LIGHT_PURPLE
-                + "Opening " + ChatColor.WHITE
-                + target.getName() + "'s "
-                + ChatColor.LIGHT_PURPLE + "ender chest");
         return true;
     }
 }

@@ -47,7 +47,6 @@ public class ChatFilterListener implements Listener {
 
         event.setCancelled(true);
 
-        // Back to main thread for Bukkit API usage
         Bukkit.getScheduler().runTask(
                 Bukkit.getPluginManager().getPlugins()[0],
                 () -> {

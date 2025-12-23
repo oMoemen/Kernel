@@ -11,10 +11,10 @@ clearlag:
 
 SmartClearLag:
   # Time between each entity amount check
-  intervalSeconds: 10
+  intervalSeconds: 60
 
   # Entity limit for smart clear lag to perform clearlag when checking
-  entityLimit: 1
+  entityLimit: 100
 
 messages:
 

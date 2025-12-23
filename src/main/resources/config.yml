@@ -50,9 +50,12 @@ modules:
   anvil: true
   crafting-table: true
   fix: true
+  rename: true
+  tpa: true
 
   # Moderation & Staff
   staffchat: true
+  invsee: true
 
   # WARNING:
   # You must restart the server after enabling or disabling modules.

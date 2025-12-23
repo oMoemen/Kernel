@@ -12,7 +12,7 @@ public class ClearChatCommand implements CommandExecutor {
     public boolean onCommand(CommandSender player, Command command, String label, String [] args) {
 
         if (!(player instanceof Player)) {
-            Bukkit.broadcastMessage(Messages.prefix + ChatColor.GOLD + "Chat has been cleared by " + ChatColor.AQUA + "Console");
+            Bukkit.broadcastMessage(ChatColor.GOLD + " Chat has been cleared by " + ChatColor.AQUA + "Console");
             return true;
         }
 
@@ -24,7 +24,7 @@ public class ClearChatCommand implements CommandExecutor {
         for (int i = 0; i < 200; i++) {
             Bukkit.broadcastMessage(" ");
         }
-        Bukkit.broadcastMessage(Messages.prefix + ChatColor.GOLD + "Chat has been cleared by " + ChatColor.AQUA + player.getName());
+        Bukkit.broadcastMessage(ChatColor.GOLD + " Chat has been cleared by " + ChatColor.AQUA + player.getName());
         return true;
     }
 }
